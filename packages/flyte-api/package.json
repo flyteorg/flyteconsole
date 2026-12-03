@@ -26,7 +26,6 @@
     "tslib": "^2.4.1"
   },
   "dependencies": {
-    "axios": "^0.27.2",
     "camelcase-keys": "^7.0.2",
     "snakecase-keys": "^5.4.2"
   }

@@ -49,18 +49,24 @@ const getExecutionData = async (projectId: string, domainId: string, executionId
   return executionData;
 };
 
-const isExecutionTaskOrWorkflow = (executionData: Execution) => {
+export const isExecutionTaskOrWorkflow = (executionData: Execution) => {
   return executionData.spec.launchPlan.resourceType === ResourceType.TASK
     ? ResourceType.TASK
     : ResourceType.WORKFLOW;
 };
 
-const getTaskOrWorkflowName = (executionData: Execution): string => {
-  return executionData.spec.launchPlan.name;
+export const getTaskOrWorkflowName = (executionData: Execution): string => {
+  if (isExecutionTaskOrWorkflow(executionData) === ResourceType.TASK) {
+    return executionData.spec.launchPlan.name;
+  }
+  return executionData.closure.workflowId.name;
 };
 
-const getTaskOrWorkflowVersion = (executionData: Execution): string => {
-  return executionData.spec.launchPlan.version;
+export const getTaskOrWorkflowVersion = (executionData: Execution): string => {
+  if (isExecutionTaskOrWorkflow(executionData) === ResourceType.TASK) {
+    return executionData.spec.launchPlan.version;
+  }
+  return executionData.closure.workflowId.version;
 };
 
 const getExecutionValue = (location: Location) => {
@@ -127,7 +133,7 @@ export const executonTaskWorkFlowNameAsyncSelfLink: BreadcrumbEntitySelfLinkAsyn
   const resourceType = isExecutionTaskOrWorkflow(executionData);
 
   const { project: desinationProject, domain: desinationDomain } = getExecutionSpecProjectDomain(
-    executionData.spec.launchPlan,
+    executionData.closure.workflowId,
     breadcrumb,
   );
 
@@ -154,13 +160,13 @@ export const executionTaskWorkflowVersions: BreadcrumbAsyncPopOverData = async (
   const entityResourceVersion = getTaskOrWorkflowVersion(executionData);
 
   const { project: desinationProject, domain: desinationDomain } = getExecutionSpecProjectDomain(
-    executionData.spec.launchPlan,
+    executionData.closure.workflowId,
     breadcrumb,
   );
 
   const resourceId = {
-    project: breadcrumb.projectId,
-    domain: breadcrumb.domainId,
+    project: desinationProject,
+    domain: desinationDomain,
     name: entityResourceName,
     resourceType: executionType,
   };
@@ -341,7 +347,7 @@ export const executionTaskWorkflowViewAll: BreadcrumbAsyncViewAllLink = async (
   const entityResourceName = getTaskOrWorkflowName(executionData);
 
   const { project: desinationProject, domain: desinationDomain } = getExecutionSpecProjectDomain(
-    executionData.spec.launchPlan,
+    executionData.closure.workflowId,
     breadcrumb,
   );
 
@@ -379,7 +385,7 @@ export const executionsPeerExecutionList: BreadcrumbAsyncPopOverData = async (
   };
 
   const sort = {
-    key: executionSortFields.createdAt,
+    key: executionSortFields.executionCreatedAt,
     direction: SortDirection.DESCENDING,
   };
 

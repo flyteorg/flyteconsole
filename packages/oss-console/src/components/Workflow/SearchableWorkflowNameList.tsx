@@ -265,7 +265,7 @@ const CardRow: React.FC<
 const EXECUTIONS_CONFIG = {
   limit: 10,
   sort: {
-    key: executionSortFields.createdAt,
+    key: executionSortFields.executionCreatedAt,
     direction: SortDirection.DESCENDING,
   },
 };
@@ -285,6 +285,16 @@ const WorkflowCard = ({ item, inView }: { item: NamedEntity; inView: boolean }) 
             key: 'workflow.name',
             operation: FilterOperationName.EQ,
             value: item.id.name,
+          },
+          {
+            key: 'workflow.project',
+            operation: FilterOperationName.EQ,
+            value: item.id.project,
+          },
+          {
+            key: 'workflow.domain',
+            operation: FilterOperationName.EQ,
+            value: item.id.domain,
           },
         ],
       }),

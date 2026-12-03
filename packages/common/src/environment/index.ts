@@ -1,7 +1,7 @@
 export interface Env extends NodeJS.ProcessEnv {
   ADMIN_API?: string;
   /**
-   * @depricated use BASE_HREF
+   * @deprecated use BASE_HREF
    */
   BASE_URL?: string;
 
@@ -33,6 +33,12 @@ export interface Env extends NodeJS.ProcessEnv {
    * @example MAINTENANCE_MODE="We are currently down for maintenance.\n\nPlease try again later."
    */
   MAINTENANCE_MODE?: string;
+
+  /**
+   * Controls whether the config object in the inputs/outputs Python code snippet is automatically constructed
+   * Leave unset to use the config object for endpoint window.location.host
+   */
+  CODE_SNIPPET_USE_AUTO_CONFIG?: string;
 }
 
 /** Represents a plain object where string keys map to values of the same type */
@@ -56,7 +62,7 @@ const makeEnvInit = () => {
   if (envInit.BASE_URL) {
     if (envInit.NODE_ENV !== 'test' && envInit.NODE_ENV !== 'production') {
       // eslint-disable-next-line no-console
-      console.warn('BASE_URL will be depricated.');
+      console.warn('BASE_URL will be deprecated.');
     }
   }
 

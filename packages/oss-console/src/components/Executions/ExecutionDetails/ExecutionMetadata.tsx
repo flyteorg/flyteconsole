@@ -1,18 +1,19 @@
-import React from 'react';
+import { dashedValueString } from '@clients/common/constants';
+import * as CommonStylesConstants from '@clients/theme/CommonStyles/constants';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
-import classnames from 'classnames';
-import { Link as RouterLink } from 'react-router-dom';
 import styled from '@mui/system/styled';
-import * as CommonStylesConstants from '@clients/theme/CommonStyles/constants';
-import { dashedValueString } from '@clients/common/constants';
+import classnames from 'classnames';
+import React from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { formatDateLocalTimezone, protobufDurationToHMS } from '../../../common/formatters';
 import { timestampToDate } from '../../../common/utils';
-import { useCommonStyles } from '../../common/styles';
 import { Routes } from '../../../routes/routes';
+import { useCommonStyles } from '../../common/styles';
 import { ExecutionContext } from '../contexts';
 import { ExpandableExecutionError } from '../Tables/ExpandableExecutionError';
 import { ExecutionMetadataLabels } from './constants';
+import { ExecutionLabels } from './ExecutionLabels';
 import { ExecutionMetadataExtra } from './ExecutionMetadataExtra';
 
 const StyledContainer = styled('div')(({ theme }) => {
@@ -69,7 +70,9 @@ export const ExecutionMetadata: React.FC<{}> = () => {
   const startedAt = execution?.closure?.startedAt;
   const workflowId = execution?.closure?.workflowId;
 
-  const { referenceExecution, systemMetadata } = execution.spec.metadata;
+  const { labels } = execution.spec;
+  const { referenceExecution, systemMetadata, parentNodeExecution, principal } =
+    execution.spec.metadata;
   const cluster = systemMetadata?.executionCluster ?? dashedValueString;
 
   const details: DetailItem[] = [
@@ -82,6 +85,10 @@ export const ExecutionMetadata: React.FC<{}> = () => {
     {
       label: ExecutionMetadataLabels.cluster,
       value: cluster,
+    },
+    {
+      label: ExecutionMetadataLabels.principal,
+      value: principal || dashedValueString,
     },
     {
       label: ExecutionMetadataLabels.time,
@@ -104,6 +111,32 @@ export const ExecutionMetadata: React.FC<{}> = () => {
           {referenceExecution.name}
         </RouterLink>
       ),
+    });
+  }
+
+  if (parentNodeExecution != null && parentNodeExecution.executionId != null) {
+    details.push({
+      label: ExecutionMetadataLabels.parent,
+      value: (
+        <RouterLink
+          className={commonStyles.primaryLinks}
+          to={Routes.ExecutionDetails.makeUrl(parentNodeExecution.executionId)}
+        >
+          {parentNodeExecution.executionId.name}
+        </RouterLink>
+      ),
+    });
+  }
+
+  if (labels != null && labels.values != null) {
+    details.push({
+      label: ExecutionMetadataLabels.labels,
+      value:
+        Object.entries(labels.values).length > 0 ? (
+          <ExecutionLabels values={labels.values} />
+        ) : (
+          dashedValueString
+        ),
     });
   }
 
