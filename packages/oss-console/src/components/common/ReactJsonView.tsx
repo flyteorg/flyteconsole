@@ -92,7 +92,7 @@ export const ReactJsonViewWrapper: React.FC<ReactJsonViewProps> = (props) => {
         displayObjectSize
         name={null}
         indentWidth={4}
-        collapseStringsAfterLength={80}
+        collapseStringsAfterLength={100}
         sortKeys
         {...props}
         src={src}
