@@ -27,7 +27,7 @@
     "@tanstack/react-table": "^8.10.1",
     "chartjs-plugin-datalabels": "2.0.0",
     "cron-parser": "^4.9.0",
-    "moment": "^2.29.4",
+    "moment": "^2.31.0",
     "parse5": "^7.1.2",
     "react": "^18.1.0",
     "react-chartjs-2": "^4.3.1",
