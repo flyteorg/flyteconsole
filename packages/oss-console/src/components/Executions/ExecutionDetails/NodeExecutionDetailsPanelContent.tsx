@@ -30,7 +30,6 @@ import { NoDataIsAvailable } from '../../Literals/LiteralMapViewer';
 import { fetchWorkflow } from '../../../queries/workflowQueries';
 import { PanelSection } from '../../common/PanelSection';
 import { ReactJsonViewWrapper } from '../../common/ReactJsonView';
-import { ScrollableMonospaceText } from '../../common/ScrollableMonospaceText';
 import { dNode } from '../../../models/Graph/types';
 import { NodeExecutionPhase, TaskExecutionPhase } from '../../../models/Execution/enums';
 import { transformWorkflowToKeyedDag, getNodeNameFromDag } from '../../WorkflowGraph/utils';
@@ -48,6 +47,8 @@ import { useNodeExecutionsById } from '../contextProvider/NodeExecutionDetails/W
 import { useNodeExecutionContext } from '../contextProvider/NodeExecutionDetails/NodeExecutionDetailsContextProvider';
 import { useWorkflowNodeExecutionTaskExecutionsQuery } from '../../hooks/useWorkflowNodeExecutionTaskExecutionsQuery';
 import { nodeExecutionRefreshIntervalMs } from '../constants';
+import { ExpandableMonospaceText } from '../../common/ExpandableMonospaceText';
+import { ScrollableMonospaceText } from '../../common/ScrollableMonospaceText';
 
 const NodeTypeLink = styled(RouterLink)(() => ({
   fontWeight: 'normal',
@@ -258,7 +259,7 @@ const TaskExecutionDetailReasons: React.FC<{ text: string }> = ({ text }) => {
           <OpenInFullIcon />
         </IconButton>
       </div>
-      <ScrollableMonospaceText text={text} />
+      <ExpandableMonospaceText text={text} />
       <Modal open={open} onClose={handleModalClose}>
         <ModalScrollableMonospaceText text={text} />
       </Modal>
@@ -287,7 +288,7 @@ const NodeExecutionStatus: FC<NodeExecutionStatusProps> = ({ nodeExecution, fron
       <div className="statusHeaderContainer">
         <ExecutionStatusBadge phase={frontendPhase} type="node" />
       </div>
-      {reasons?.length && <TaskExecutionDetailReasons text={reasons.join('\n\n')} />}
+      {reasons.length > 0 && <TaskExecutionDetailReasons text={reasons.join('\n\n')} />}
     </StatusContainer>
   ) : (
     <NotRunStatus>NOT RUN</NotRunStatus>
