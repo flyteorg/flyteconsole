@@ -6,7 +6,7 @@ import styled from '@mui/system/styled';
 import classnames from 'classnames';
 import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { formatDateUTC, protobufDurationToHMS } from '../../../common/formatters';
+import { formatDateLocalTimezone, protobufDurationToHMS } from '../../../common/formatters';
 import { timestampToDate } from '../../../common/utils';
 import { Routes } from '../../../routes/routes';
 import { useCommonStyles } from '../../common/styles';
@@ -92,7 +92,7 @@ export const ExecutionMetadata: React.FC<{}> = () => {
     },
     {
       label: ExecutionMetadataLabels.time,
-      value: startedAt ? formatDateUTC(timestampToDate(startedAt)) : dashedValueString,
+      value: startedAt ? formatDateLocalTimezone(timestampToDate(startedAt)) : dashedValueString,
     },
     {
       label: ExecutionMetadataLabels.duration,
