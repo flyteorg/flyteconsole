@@ -68,7 +68,6 @@ export const clientConfig: ClientOptions = {
     port: 8080,
     host: LOCAL_DEV_HOST,
     allowedHosts: 'all',
-    https: ADMIN_API_USE_SSL === 'https',
 
     devMiddleware: {
       writeToDisk: true,
